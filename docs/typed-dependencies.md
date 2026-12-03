@@ -23,7 +23,7 @@ builder.registerAndUse(SignOut).withDependencies([SessionRepository, Logger, Clo
 
 The check works the same with `register(Clock).use(SystemClock).withDependencies([...])`, where it reads the constructor of `SystemClock`. A concrete class can be passed where its abstraction is expected (`SystemClock` for `Clock`), as long as it is registered.
 
-To declare the list in a variable, add `as const`: a plain array has no fixed length, so it can't be checked against the parameters and is rejected.
+To declare the list in a variable, add `as const`: a plain array has no fixed length, so it can't be checked against the parameters and is rejected. A list built at run time (with `map`, `slice` or from configuration) has no fixed length either: register such a class with `useFactory` instead.
 
 ```ts
 const dependencies = [SessionRepository, Clock, Logger] as const
@@ -43,7 +43,12 @@ TypeScript compares classes by their shape, not by their name. So the check can'
 The check is also off, or narrower, in two cases:
 
 - **An explicit type argument:** `registerAndUse<SignOut>(SignOut)` accepts any list. Leave the type argument out and let TypeScript infer it.
-- **Overloaded constructors:** only the last overload is checked. Make the last overload accept every list you register, for example `constructor(clock: Clock, logger?: Logger)`, or register the class with `useFactory`.
+- **Overloaded constructors:** only the last overload is checked. Register a class with overloaded constructors with `useFactory`.
+
+Two cases compile but fail when the container is built, because the container counts the dependencies a class needs with its `length`, which counts every parameter before the first one with a default value:
+
+- **Optional parameters without a default value:** with `constructor(clock: Clock, logger?: Logger)`, the compiler accepts `[Clock]`, but `build()` still expects two dependencies. Give the parameter a default value (`logger: Logger = new ConsoleLogger()`) or declare it.
+- **A constructor without parameters in a class whose base class has some:** for `class Routes extends BaseRoute { constructor() { super('home') } }`, the compiler expects `[]`, but `build()` counts the parameters of `BaseRoute`. Register such a class with `useFactory`.
 
 ### Telling same-shaped abstractions apart
 
