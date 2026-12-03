@@ -51,20 +51,9 @@ const verifyCircularDependencies = (services: ServiceListMetadata): void => {
 	}
 }
 
-const verifyAllServices = (
-	services: ServiceListMetadata,
-	callback: (
-		identifier: Abstract<unknown>,
-		metadata: ServiceData<unknown>,
-		services: ServiceListMetadata,
-	) => void,
-): void => {
-	for (const [identifier, metadata] of services) {
-		callback(identifier, metadata, services)
-	}
-}
-
 export const verify = (services: ServiceListMetadata): void => {
-	verifyAllServices(services, verifyMetadata)
+	for (const [identifier, metadata] of services) {
+		verifyMetadata(identifier, metadata, services)
+	}
 	verifyCircularDependencies(services)
 }
