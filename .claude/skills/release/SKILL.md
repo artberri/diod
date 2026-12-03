@@ -20,12 +20,13 @@ Done when the tree is clean, CI is green and the user agrees the changelog is co
 ## 2. Prepare the release commit
 
 - Set `"version": "X.Y.Z"` in both `package.json` and `jsr.json`.
+- Run `pnpm run docs`: the generated pages in `docs/api/` print the package version in their header, so they go stale on every release.
 - In `CHANGELOG.md`, rename `## [Unreleased]` to `## [X.Y.Z] - <today, YYYY-MM-DD>` and add an empty `## [Unreleased]` above it.
 - At the bottom, point `[unreleased]` at `vX.Y.Z...HEAD` and add `[X.Y.Z]: https://github.com/artberri/diod/compare/v<previous>...vX.Y.Z` below it.
 - Run `pnpm run qa` and `pnpm run build`.
 - Commit as `chore: release X.Y.Z`, with the `commit` skill.
 
-Done when both files carry `X.Y.Z`, the CHANGELOG heading and links are right, and the commit is made.
+Done when both files carry `X.Y.Z`, the `docs/api/` headers show `X.Y.Z`, the CHANGELOG heading and links are right, and the commit is made.
 
 ## 3. Push and wait for CI
 
