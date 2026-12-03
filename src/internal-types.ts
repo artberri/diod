@@ -18,7 +18,7 @@ export type ClassServiceData<T> = {
 	class: Newable<T>
 	autowire: boolean
 	type: RegistrationType.Class
-	dependencies: Abstract<unknown>[]
+	dependencies: readonly Abstract<unknown>[]
 } & ConfigurationServiceData
 
 export type FactoryServiceData<T> = {

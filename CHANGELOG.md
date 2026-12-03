@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `withDependencies()` accepts readonly arrays.
+
+### Changed
+
+- `withDependencies()` is type-checked against the constructor of the registered class: a wrong order, a wrong type or a wrong count of dependencies is a compile error. It is a type-only change. TypeScript code that compiled before can now fail if it passes more dependencies than the constructor takes, passes an identifier whose type doesn't match the parameter, or passes a mutable array (add `as const`, or register the class with `useFactory` when the list is built at run time). See [Type-checked dependencies](./docs/typed-dependencies.md).
+- The docs explain that `asInstancePerRequest()` shares an instance within one `container.get()` call, not an HTTP request, and how to scope services to an HTTP request in server applications.
+
 ### Fixed
 
 - `build()` reports a circular dependency that doesn't include the first service it checks (for example `A -> B -> C -> B`) instead of throwing `RangeError: Maximum call stack size exceeded`.

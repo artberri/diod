@@ -1,8 +1,8 @@
-**DIOD v3.0.0**
+**DIOD v4.0.0**
 
 ***
 
-# DIOD v3.0.0
+# DIOD v4.0.0
 
 ## Classes
 
@@ -21,6 +21,7 @@
 ## Type Aliases
 
 - [BuildOptions](type-aliases/BuildOptions.md)
+- [DependencyIdentifiers](type-aliases/DependencyIdentifiers.md)
 - [Factory](type-aliases/Factory.md)
 - [Identifier](type-aliases/Identifier.md)
 - [Instance](type-aliases/Instance.md)

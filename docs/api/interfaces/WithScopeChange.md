@@ -1,4 +1,4 @@
-[**DIOD v3.0.0**](../README.md)
+[**DIOD v4.0.0**](../README.md)
 
 ***
 
@@ -10,8 +10,9 @@
 
 > **asInstancePerRequest**(): `this`
 
-Configure the service so that the same shared instance is used during
-within a [Container](Container.md).get request.
+Configure the service so that one instance is shared within a single
+[Container](Container.md).get call: the service and every dependency created to
+resolve it get the same instance. It is not tied to an HTTP request.
 
 #### Returns
 

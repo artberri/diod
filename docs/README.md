@@ -12,6 +12,7 @@ Welcome to the DIOD Documentation!
 - [Scope of the dependencies](./scope.md)
 - [Using vanilla JavaScript](./javascript.md)
 - [Disabling autowire (or declaring dependencies manually)](./disable-autowire.md)
+- [Type-checked dependencies](./typed-dependencies.md)
 - [Register private services](./visibility.md)
 - [Tagging services](./tagging.md)
 - [Automatic registration](./automatic-registration.md)

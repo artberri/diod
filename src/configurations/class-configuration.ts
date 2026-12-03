@@ -16,14 +16,14 @@ export class ClassConfiguration<T>
 	implements WithScopeChange, WithDependencies
 {
 	protected scope = ScopeType.Transient
-	private dependencies: Identifier<unknown>[] = []
+	private dependencies: readonly Identifier<unknown>[] = []
 	private autowire = true
 
 	private constructor(private readonly newable: Newable<T>) {
 		super()
 	}
 
-	public withDependencies(dependencies: Identifier<unknown>[]): this {
+	public withDependencies(dependencies: readonly Identifier<unknown>[]): this {
 		this.dependencies = dependencies
 		this.autowire = false
 		return this

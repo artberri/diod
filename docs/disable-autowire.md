@@ -4,7 +4,7 @@ DIOD will be able to autowire dependencies based on the construtors' parameter t
 
 ## Disabling autowiring for specific services
 
-Service dependencies can be set manually using the method `.withDependencies(dependencies: Identifier[])`, this is the way to disable autowiring for a specific services.
+Service dependencies can be set manually with `.withDependencies([...])`, which takes the identifiers to inject, in the order of the constructor parameters. This is the way to disable autowiring for a specific service. In TypeScript, the list is [checked against the constructor](./typed-dependencies.md).
 
 ```ts
 import { ContainerBuilder } from 'diod'
@@ -20,7 +20,7 @@ export const container = builder.build()
 
 ## Disabling autowiring for all services
 
-You can disable autowiring for all services during the build of the container: `.build({ autowire: false })`. If you do so, you will need to declare all service dependencies with the `.withDependencies(dependencies: Identifier[])` method. This is the way DIOD works [with vanilla JavaScript](./javascript.md).
+You can disable autowiring for all services during the build of the container: `.build({ autowire: false })`. If you do so, you will need to declare all service dependencies with the `.withDependencies([...])` method. This is the way DIOD works [with vanilla JavaScript](./javascript.md).
 
 ```ts
 import { ContainerBuilder } from 'diod'
