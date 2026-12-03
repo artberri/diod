@@ -49,7 +49,7 @@ Read [this article in my blog](https://www.albertovarela.net/blog/2021/06/diod-d
 - **Instance**  
   Using a manually created instance to define a service.
 - **Scope**  
-  By default every service is transient, but they can be registered as singletons or as 'per request' (the same service instance will be used within a single request).
+  By default every service is transient, but they can be registered as singletons or as 'per request' (the same service instance is used within a single `container.get()` call, not an HTTP request).
 - **Visibility**  
   Services can be marked as private. Private services will be available only as dependencies and they will not be able to be queried from the IoC container.
 - **Tagging**  

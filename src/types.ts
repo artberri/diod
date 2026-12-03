@@ -101,8 +101,9 @@ export interface WithScopeChange {
 	 */
 	asSingleton(): this
 	/**
-	 * Configure the service so that the same shared instance is used during
-	 * within a {@link Container}.get request.
+	 * Configure the service so that one instance is shared within a single
+	 * {@link Container}.get call: the service and every dependency created to
+	 * resolve it get the same instance. It is not tied to an HTTP request.
 	 * @returns
 	 */
 	asInstancePerRequest(): this
