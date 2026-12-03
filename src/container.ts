@@ -97,7 +97,7 @@ export class DiodContainer implements Container {
 	}
 
 	private getDependencies(
-		dependencyIdentifiers: Identifier<unknown>[],
+		dependencyIdentifiers: readonly Identifier<unknown>[],
 		perRequestServices: Map<Identifier<unknown>, unknown>,
 	): unknown[] {
 		const dependencies: unknown[] = []
