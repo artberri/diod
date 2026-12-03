@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-12-03
+
 ### Added
 
 - `withDependencies()` accepts readonly arrays.
@@ -15,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `withDependencies()` is type-checked against the constructor of the registered class: a wrong order, a wrong type or a wrong count of dependencies is a compile error. It is a type-only change. TypeScript code that compiled before can now fail if it passes more dependencies than the constructor takes, passes an identifier whose type doesn't match the parameter, or passes a mutable array (add `as const`, or register the class with `useFactory` when the list is built at run time). See [Type-checked dependencies](./docs/typed-dependencies.md).
 - The docs explain that `asInstancePerRequest()` shares an instance within one `container.get()` call, not an HTTP request, and how to scope services to an HTTP request in server applications.
+- The README explains how to install DIOD from JSR as `@artberri/diod`.
+- The installation docs warn about compilers that drop decorator metadata.
 
 ### Fixed
 
@@ -91,7 +95,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - First version.
 
-[unreleased]: https://github.com/artberri/diod/compare/v4.0.0...HEAD
+[unreleased]: https://github.com/artberri/diod/compare/v4.1.0...HEAD
+[4.1.0]: https://github.com/artberri/diod/compare/v4.0.0...v4.1.0
 [4.0.0]: https://github.com/artberri/diod/compare/v3.0.0...v4.0.0
 [3.0.0]: https://github.com/artberri/diod/compare/v2.0.0...v3.0.0
 [2.0.0]: https://github.com/artberri/diod/compare/v1.0.2...v2.0.0

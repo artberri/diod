@@ -1,8 +1,8 @@
-**DIOD v4.0.0**
+**DIOD v4.1.0**
 
 ***
 
-# DIOD v4.0.0
+# DIOD v4.1.0
 
 ## Classes
 
