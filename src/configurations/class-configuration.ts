@@ -23,8 +23,8 @@ export class ClassConfiguration<T>
 		super()
 	}
 
-	public withDependencies(dependencies: Identifier<unknown>[]): this {
-		this.dependencies = dependencies
+	public withDependencies(dependencies: readonly Identifier<unknown>[]): this {
+		this.dependencies = [...dependencies]
 		this.autowire = false
 		return this
 	}

@@ -176,9 +176,14 @@ test('verifies shared dependencies without walking every path to them', () => {
 	// Arrange: each service depends on the three registered before it, so the
 	// number of paths to the first service grows exponentially.
 	const builder = new ContainerBuilder()
-	const services: (new () => unknown)[] = []
+	const services: (new (...dependencies: unknown[]) => unknown)[] = []
 	for (let i = 0; i < 30; i++) {
-		const service = class {}
+		const service = class {
+			public readonly dependencies: unknown[]
+			public constructor(...dependencies: unknown[]) {
+				this.dependencies = dependencies
+			}
+		}
 		builder
 			.registerAndUse(service)
 			.withDependencies(services.slice(Math.max(0, i - 3), i))

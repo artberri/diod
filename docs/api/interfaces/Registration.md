@@ -1,4 +1,4 @@
-[**DIOD v3.0.0**](../README.md)
+[**DIOD v4.0.0**](../README.md)
 
 ***
 
@@ -14,22 +14,30 @@
 
 ### use()
 
-> **use**(`newable`): [`ConfigurableRegistration`](ConfigurableRegistration.md) & [`WithScopeChange`](WithScopeChange.md) & [`WithDependencies`](WithDependencies.md)
+> **use**\<`N`\>(`newable`): [`ConfigurableRegistration`](ConfigurableRegistration.md) & [`WithScopeChange`](WithScopeChange.md) & [`WithDependencies`](WithDependencies.md)\<`ConstructorParameters`\<`N`\>\>
 
 Configure the class implementation that the identifier will provide.
 Alias of `useClass`.
+
+#### Type Parameters
+
+##### N
+
+`N` *extends* [`Newable`](Newable.md)\<`T`\>
+
+The class of the implementation.
 
 #### Parameters
 
 ##### newable
 
-[`Newable`](Newable.md)\<`T`\>
+`N`
 
 The implementation that the identifier will provide.
 
 #### Returns
 
-[`ConfigurableRegistration`](ConfigurableRegistration.md) & [`WithScopeChange`](WithScopeChange.md) & [`WithDependencies`](WithDependencies.md)
+[`ConfigurableRegistration`](ConfigurableRegistration.md) & [`WithScopeChange`](WithScopeChange.md) & [`WithDependencies`](WithDependencies.md)\<`ConstructorParameters`\<`N`\>\>
 
 Configuration fluent API for classes
 
@@ -37,21 +45,29 @@ Configuration fluent API for classes
 
 ### useClass()
 
-> **useClass**(`newable`): [`ConfigurableRegistration`](ConfigurableRegistration.md) & [`WithScopeChange`](WithScopeChange.md) & [`WithDependencies`](WithDependencies.md)
+> **useClass**\<`N`\>(`newable`): [`ConfigurableRegistration`](ConfigurableRegistration.md) & [`WithScopeChange`](WithScopeChange.md) & [`WithDependencies`](WithDependencies.md)\<`ConstructorParameters`\<`N`\>\>
 
 Configure the class implementation that the identifier will provide.
+
+#### Type Parameters
+
+##### N
+
+`N` *extends* [`Newable`](Newable.md)\<`T`\>
+
+The class of the implementation.
 
 #### Parameters
 
 ##### newable
 
-[`Newable`](Newable.md)\<`T`\>
+`N`
 
 The implementation that the identifier will provide.
 
 #### Returns
 
-[`ConfigurableRegistration`](ConfigurableRegistration.md) & [`WithScopeChange`](WithScopeChange.md) & [`WithDependencies`](WithDependencies.md)
+[`ConfigurableRegistration`](ConfigurableRegistration.md) & [`WithScopeChange`](WithScopeChange.md) & [`WithDependencies`](WithDependencies.md)\<`ConstructorParameters`\<`N`\>\>
 
 Configuration fluent API for classes
 

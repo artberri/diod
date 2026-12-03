@@ -69,12 +69,16 @@ export class ContainerBuilder {
 	 * Alias for `.register(newable).use(newable)`.
 	 * @param newable The concrete class implementation to be registered as itself.
 	 * @typeParam T The type of the service.
+	 * @typeParam N The class of the service. It is inferred from `newable`,
+	 * and lets `withDependencies` check the constructor parameters.
 	 * @returns
 	 */
-	public registerAndUse<T>(
-		newable: Newable<T>,
-	): ConfigurableRegistration & WithScopeChange & WithDependencies {
-		return this.register(newable).use(newable)
+	public registerAndUse<T, N extends Newable<T> = Newable<T>>(
+		newable: N,
+	): ConfigurableRegistration &
+		WithScopeChange &
+		WithDependencies<ConstructorParameters<N>> {
+		return this.register<T>(newable).use(newable)
 	}
 
 	/**

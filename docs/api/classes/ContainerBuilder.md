@@ -1,4 +1,4 @@
-[**DIOD v3.0.0**](../README.md)
+[**DIOD v4.0.0**](../README.md)
 
 ***
 
@@ -98,7 +98,7 @@ defining it as a dependency.
 
 ### registerAndUse()
 
-> **registerAndUse**\<`T`\>(`newable`): [`ConfigurableRegistration`](../interfaces/ConfigurableRegistration.md) & [`WithScopeChange`](../interfaces/WithScopeChange.md) & [`WithDependencies`](../interfaces/WithDependencies.md)
+> **registerAndUse**\<`T`, `N`\>(`newable`): [`ConfigurableRegistration`](../interfaces/ConfigurableRegistration.md) & [`WithScopeChange`](../interfaces/WithScopeChange.md) & [`WithDependencies`](../interfaces/WithDependencies.md)\<`ConstructorParameters`\<`N`\>\>
 
 Alias for `.register(newable).use(newable)`.
 
@@ -110,17 +110,24 @@ Alias for `.register(newable).use(newable)`.
 
 The type of the service.
 
+##### N
+
+`N` *extends* [`Newable`](../interfaces/Newable.md)\<`T`\> = [`Newable`](../interfaces/Newable.md)\<`T`\>
+
+The class of the service. It is inferred from `newable`,
+and lets `withDependencies` check the constructor parameters.
+
 #### Parameters
 
 ##### newable
 
-[`Newable`](../interfaces/Newable.md)\<`T`\>
+`N`
 
 The concrete class implementation to be registered as itself.
 
 #### Returns
 
-[`ConfigurableRegistration`](../interfaces/ConfigurableRegistration.md) & [`WithScopeChange`](../interfaces/WithScopeChange.md) & [`WithDependencies`](../interfaces/WithDependencies.md)
+[`ConfigurableRegistration`](../interfaces/ConfigurableRegistration.md) & [`WithScopeChange`](../interfaces/WithScopeChange.md) & [`WithDependencies`](../interfaces/WithDependencies.md)\<`ConstructorParameters`\<`N`\>\>
 
 ***
 

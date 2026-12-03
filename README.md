@@ -40,6 +40,8 @@ Read [this article in my blog](https://www.albertovarela.net/blog/2021/06/diod-d
   After all needed services are registered the container needs to be built. During this build, DIOD will check for errors like missing dependencies, wrong configurations, or circular dependencies. An immutable container will be finally created if there aren't any errors in the building.
 - **Support for vanilla JS**  
   Usage with vanilla Javascript is possible by manually defining service dependencies.
+- **Type-checked manual dependencies**  
+  In TypeScript, dependencies declared by hand with `withDependencies` are checked against the constructor: a wrong order, type or count is a compile error. Check the [documentation](./docs/typed-dependencies.md).
 - **Multiple containers**  
   It is possible to create multiple IoC containers.
 - **Factory**  

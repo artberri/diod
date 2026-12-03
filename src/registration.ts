@@ -20,17 +20,21 @@ export class DiodRegistration<T> implements Registration<T> {
 
 	private constructor(public readonly identifier: Identifier<T>) {}
 
-	public useClass(
-		newable: Newable<T>,
-	): ConfigurableRegistration & WithScopeChange & WithDependencies {
+	public useClass<N extends Newable<T>>(
+		newable: N,
+	): ConfigurableRegistration &
+		WithScopeChange &
+		WithDependencies<ConstructorParameters<N>> {
 		const buildable = ClassConfiguration.createBuildable(newable)
 		this.buildable = buildable
 		return buildable.instance
 	}
 
-	public use(
-		newable: Newable<T>,
-	): ConfigurableRegistration & WithScopeChange & WithDependencies {
+	public use<N extends Newable<T>>(
+		newable: N,
+	): ConfigurableRegistration &
+		WithScopeChange &
+		WithDependencies<ConstructorParameters<N>> {
 		return this.useClass(newable)
 	}
 

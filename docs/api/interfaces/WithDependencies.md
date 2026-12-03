@@ -1,10 +1,18 @@
-[**DIOD v3.0.0**](../README.md)
+[**DIOD v4.0.0**](../README.md)
 
 ***
 
-# Interface: WithDependencies
+# Interface: WithDependencies\<A\>
 
 Configuration that allows to manage dependencies manually
+
+## Type Parameters
+
+### A
+
+`A` *extends* readonly `unknown`[] = `unknown`[]
+
+The types of the constructor parameters.
 
 ## Methods
 
@@ -18,10 +26,12 @@ Declare class dependencies manually
 
 ##### dependencies
 
-[`Identifier`](../type-aliases/Identifier.md)\<`unknown`\>[]
+[`DependencyIdentifiers`](../type-aliases/DependencyIdentifiers.md)\<`A`\>
 
 List of class dependency identifiers to inject in
-order to the constructor.
+order to the constructor. In TypeScript, the list is checked against the
+constructor parameters: a wrong order, a wrong type or a wrong count is a
+compile error.
 
 #### Returns
 

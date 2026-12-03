@@ -109,37 +109,55 @@ export interface WithScopeChange {
 }
 
 /**
- * Configuration that allows to manage dependencies manually
+ * The identifiers to inject into a constructor, one per parameter and in the
+ * same order. Each identifier must provide the type of its parameter.
+ * @typeParam A The types of the constructor parameters.
  */
-export interface WithDependencies {
+export type DependencyIdentifiers<A extends readonly unknown[]> = {
+	readonly [K in keyof A]: Abstract<A[K]>
+}
+
+/**
+ * Configuration that allows to manage dependencies manually
+ * @typeParam A The types of the constructor parameters.
+ */
+export interface WithDependencies<A extends readonly unknown[] = unknown[]> {
 	/**
 	 * Declare class dependencies manually
 	 * @param dependencies List of class dependency identifiers to inject in
-	 * order to the constructor.
+	 * order to the constructor. In TypeScript, the list is checked against the
+	 * constructor parameters: a wrong order, a wrong type or a wrong count is a
+	 * compile error.
 	 * @returns
 	 */
-	withDependencies(dependencies: Identifier<unknown>[]): this
+	withDependencies(dependencies: DependencyIdentifiers<A>): this
 }
 
 export interface Registration<T> {
 	/**
 	 * Configure the class implementation that the identifier will provide.
 	 * @param newable The implementation that the identifier will provide.
+	 * @typeParam N The class of the implementation.
 	 * @returns Configuration fluent API for classes
 	 */
-	useClass(
-		newable: Newable<T>,
-	): ConfigurableRegistration & WithScopeChange & WithDependencies
+	useClass<N extends Newable<T>>(
+		newable: N,
+	): ConfigurableRegistration &
+		WithScopeChange &
+		WithDependencies<ConstructorParameters<N>>
 
 	/**
 	 * Configure the class implementation that the identifier will provide.
 	 * Alias of `useClass`.
 	 * @param newable The implementation that the identifier will provide.
+	 * @typeParam N The class of the implementation.
 	 * @returns Configuration fluent API for classes
 	 */
-	use(
-		newable: Newable<T>,
-	): ConfigurableRegistration & WithScopeChange & WithDependencies
+	use<N extends Newable<T>>(
+		newable: N,
+	): ConfigurableRegistration &
+		WithScopeChange &
+		WithDependencies<ConstructorParameters<N>>
 
 	/**
 	 * Configure the instance that the identifier will provide.
