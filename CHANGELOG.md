@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `build()` reports a circular dependency that doesn't include the first service it checks (for example `A -> B -> C -> B`) instead of throwing `RangeError: Maximum call stack size exceeded`.
+- `build()` no longer takes exponential time to check for circular dependencies when services share dependencies: it checks each service once.
+
 ## [4.0.0] - 2026-11-06
 
 ### Breaking changes

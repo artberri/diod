@@ -22,31 +22,32 @@ const verifyMetadata = <T>(
 	}
 }
 
-const verifyCircularDependencies = <T>(
-	identifier: Abstract<T>,
-	metadata: ServiceData<T>,
-	services: ServiceListMetadata,
-	dependencyTree: string[] = [],
-): void => {
-	for (const dependencyIdentifier of metadata.dependencies) {
-		if (identifier === dependencyIdentifier) {
+const verifyCircularDependencies = (services: ServiceListMetadata): void => {
+	const verified = new Set<Abstract<unknown>>()
+	const path: Abstract<unknown>[] = []
+	const visit = (identifier: Abstract<unknown>): void => {
+		if (verified.has(identifier)) {
+			return
+		}
+		const index = path.indexOf(identifier)
+		if (index >= 0) {
 			throw new Error(
-				`Circular dependency detected: ${[
-					identifier.name,
-					...dependencyTree,
-					identifier.name,
-				].join(' -> ')}`,
+				`Circular dependency detected: ${[...path.slice(index), identifier]
+					.map((id) => id.name)
+					.join(' -> ')}`,
 			)
 		}
-		const dependencyMetadata = services.get(
-			dependencyIdentifier,
-		) as ServiceData<unknown>
-		if (dependencyMetadata.dependencies.length > 0) {
-			verifyCircularDependencies(identifier, dependencyMetadata, services, [
-				...dependencyTree,
-				dependencyIdentifier.name,
-			])
+		path.push(identifier)
+		const metadata = services.get(identifier) as ServiceData<unknown>
+		for (const dependencyIdentifier of metadata.dependencies) {
+			visit(dependencyIdentifier)
 		}
+		path.pop()
+		verified.add(identifier)
+	}
+
+	for (const identifier of services.keys()) {
+		visit(identifier)
 	}
 }
 
@@ -65,5 +66,5 @@ const verifyAllServices = (
 
 export const verify = (services: ServiceListMetadata): void => {
 	verifyAllServices(services, verifyMetadata)
-	verifyAllServices(services, verifyCircularDependencies)
+	verifyCircularDependencies(services)
 }

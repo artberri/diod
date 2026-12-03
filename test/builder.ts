@@ -154,6 +154,46 @@ test('does not throw circular dependency error when different classes with the s
 	}).not.toThrow()
 })
 
+test('throws error if a dependency has a circular dependency that does not include the service', () => {
+	// Arrange
+	const builder = new ContainerBuilder()
+	builder.registerAndUse(Circular1).withDependencies([Circular2])
+	builder.registerAndUse(Circular2).withDependencies([Circular3])
+	builder.registerAndUse(Circular3).withDependencies([Circular2])
+
+	// Assert
+	expect(() => {
+		// Act
+		builder.build({ autowire: false })
+	}).toThrow(
+		new Error(
+			'Circular dependency detected: Circular2 -> Circular3 -> Circular2',
+		),
+	)
+})
+
+test('verifies shared dependencies without walking every path to them', () => {
+	// Arrange: each service depends on the three registered before it, so the
+	// number of paths to the first service grows exponentially.
+	const builder = new ContainerBuilder()
+	const services: (new () => unknown)[] = []
+	for (let i = 0; i < 30; i++) {
+		const service = class {}
+		builder
+			.registerAndUse(service)
+			.withDependencies(services.slice(Math.max(0, i - 3), i))
+		services.push(service)
+	}
+
+	// Act
+	const start = performance.now()
+	builder.build({ autowire: false })
+	const elapsed = performance.now() - start
+
+	// Assert
+	expect(elapsed).toBeLessThan(1000)
+})
+
 test('throws error if service is registered twice', () => {
 	// Arrange
 	const builder = new ContainerBuilder()
